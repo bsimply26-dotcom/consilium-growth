@@ -1164,3 +1164,13 @@ body.in-route .dock{opacity:0!important;pointer-events:none!important;transform:
 .c-field input[type=date]{color-scheme:dark;min-height:52px}
 .c-tz{margin:0;font-size:13px;color:var(--label)}
 @media(max-width:699px){.c-when .c-row{grid-template-columns:1fr}}
+
+/* Dec 2026: what we do copy reveal, track record label, mobile label spacing */
+.what3-copy p{margin:0}
+.what3-rule{display:block;width:36px;height:2px;background:var(--green-light);margin-bottom:16px;transform-origin:left;transition:transform 1s var(--ease);transition-delay:calc(var(--d,0ms) + 200ms)}
+.js-motion .what3-copy.reveal .what3-rule{transform:scaleX(0)}
+.js-motion .what3-copy.reveal.in .what3-rule{transform:scaleX(1)}
+.js-motion .what3-copy.reveal{transition-duration:1.2s,1.3s}
+.proof3-label{margin:0;padding-top:22px;font-family:var(--disp);font-weight:700;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#7f9a8d}
+@media(max-width:899px){.what3-inner{padding-top:56px}}
+@media(prefers-reduced-motion:reduce){.js-motion .what3-copy.reveal .what3-rule{transform:none;transition:none}}
