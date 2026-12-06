@@ -1174,3 +1174,14 @@ body.in-route .dock{opacity:0!important;pointer-events:none!important;transform:
 .proof3-label{margin:0;padding-top:22px;font-family:var(--disp);font-weight:700;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#7f9a8d}
 @media(max-width:899px){.what3-inner{padding-top:56px}}
 @media(prefers-reduced-motion:reduce){.js-motion .what3-copy.reveal .what3-rule{transform:none;transition:none}}
+
+/* Dec 2026: deliver cards stack on mobile and reveal one by one */
+@media(max-width:599px){
+  .js-motion .cap3.reveal{transition-delay:0ms}
+  .js-motion .cap3.reveal .cap3-ico{transition-delay:200ms}
+}
+/* Dec 2026: practice areas layout and footer */
+@media(min-width:900px){.steps3.prac3{grid-template-columns:repeat(3,1fr);gap:24px}}
+.prac3-foot{margin-top:36px;padding-top:28px;border-top:1px solid var(--rule);display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.prac3-foot p{margin:0;max-width:52ch;font-size:16px;line-height:1.6;color:#cfcfcf}
+@media(min-width:900px){.prac3-foot{flex-direction:row;align-items:center;justify-content:space-between;gap:40px}}
