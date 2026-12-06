@@ -205,13 +205,13 @@ document.querySelectorAll('.flip').forEach(function (f) {
   window.addEventListener('scroll', check, { passive: true }); check();
 })();
 
-/* What we deliver: two cards at a time on mobile, moving through the set */
+/* What we deliver: three cards at a time on mobile, moving through the set */
 (function () {
   var box = document.querySelector('[data-pager]'); if (!box) return;
   var cards = [].slice.call(box.children), pages = [];
-  for (var i = 0; i < cards.length; i += 2) {
+  for (var i = 0; i < cards.length; i += 3) {
     var pg = document.createElement('div'); pg.className = 'cpage';
-    box.appendChild(pg); pg.appendChild(cards[i]); if (cards[i + 1]) pg.appendChild(cards[i + 1]); pages.push(pg);
+    box.appendChild(pg); cards.slice(i, i + 3).forEach(function (c) { pg.appendChild(c); }); pages.push(pg);
   }
   var bars = document.querySelectorAll('.pager-bar i'), k = 0, t = null, inView = false;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -221,10 +221,10 @@ document.querySelectorAll('.flip').forEach(function (f) {
     k = (n + pages.length) % pages.length; pages[k].classList.add('on');
     bars.forEach(function (b, x) { b.classList.remove('on'); b.classList.toggle('done', x < k); });
     void (bars[k] && bars[k].offsetWidth); if (bars[k]) bars[k].classList.add('on');
-    clearTimeout(t); if (!reduce && inView) t = setTimeout(function () { go(k + 1); }, 4200);
+    clearTimeout(t); if (!reduce && inView) t = setTimeout(function () { go(k + 1); }, 6500);
   }
   pages[0].classList.add('on'); if (bars[0]) bars[0].classList.add('on');
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { inView = e.isIntersecting; clearTimeout(t); if (inView && !reduce) t = setTimeout(function () { go(k + 1); }, 4200); }); }, { threshold: .35 }).observe(box);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { inView = e.isIntersecting; clearTimeout(t); if (inView && !reduce) t = setTimeout(function () { go(k + 1); }, 6500); }); }, { threshold: .35 }).observe(box);
   var sx = null;
   box.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
   box.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 40) go(k + (dx < 0 ? 1 : -1)); });

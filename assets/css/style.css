@@ -1185,3 +1185,14 @@ body.in-route .dock{opacity:0!important;pointer-events:none!important;transform:
 .prac3-foot{margin-top:36px;padding-top:28px;border-top:1px solid var(--rule);display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .prac3-foot p{margin:0;max-width:52ch;font-size:16px;line-height:1.6;color:#cfcfcf}
 @media(min-width:900px){.prac3-foot{flex-direction:row;align-items:center;justify-content:space-between;gap:40px}}
+
+/* Dec 2026: clearer gaps between words in condensed headings */
+h1,h2,h3,.h1,.h3,.rm h2,.hero-msg .h1{word-spacing:.14em}
+/* Dec 2026: deliver pager, three cards a page, soft crossfade */
+@media(max-width:599px){
+  .cpage{transform:translateY(10px);transition:opacity 1.1s ease,transform 1.3s var(--ease)}
+  .cpage.out{transform:translateY(-6px);transition:opacity .6s ease,transform .8s ease}
+  .cpage .cap3{min-height:0}
+  .cpage .cap3.reveal{opacity:1;transform:none}
+  .pager-bar i.on::after{animation:barFill 6.5s linear forwards}
+}
